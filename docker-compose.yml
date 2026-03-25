@@ -1,0 +1,31 @@
+# Build:   docker compose build
+# Shell:  docker compose run --rm thinker
+# Setup:  docker compose run --rm thinker bash setup.sh
+# Test:   docker compose run --rm thinker ./venv/bin/python test_thinker.py
+#
+# Docker Hub / registry (on your Mac, not inside the container):
+#   ./scripts/docker-whoami.sh
+#
+# Optional Weights & Biases (pass your own values; never commit secrets):
+#   export WANDB_API_KEY=...
+#   docker compose run --rm -e WANDB_API_KEY -e WANDB_ENTITY thinker bash setup.sh
+
+services:
+  thinker:
+    build: .
+    image: thinker-rl:local
+    working_dir: /work
+    volumes:
+      - .:/work
+    # Expose Jupyter running on the container's 8888 to the host browser.
+    # Use host port 8890 to avoid conflicts with any existing 8888 server.
+    ports:
+      - "8890:8888"
+    stdin_open: true
+    tty: true
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Uncomment and set on host if you use wandb:
+      # - WANDB_API_KEY
+      # - WANDB_ENTITY
+      # - WANDB_EMAIL

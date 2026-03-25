@@ -1,0 +1,50 @@
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Env / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- ML / runs (large) ---
+logs/
+eval_logs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+ckp_*.tar
+
+# --- OS / IDE ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Docker (optional local state) ---
+*.log
+
+# --- Sokoban / Thinker build artifacts (rebuild with setup.sh) ---
+thinker_src/sokoban/build/
+thinker_src/sokoban/gym_sokoban.egg-info/
+thinker_src/sokoban/gym_sokoban/envs/csokoban.cpp
+thinker_src/sokoban/gym_sokoban/envs/*.so
+thinker_src/thinker/build/
+thinker_src/thinker/thinker.egg-info/
+thinker_src/thinker/thinker/cenv.cpp
+thinker_src/thinker/thinker/cenv.*.so

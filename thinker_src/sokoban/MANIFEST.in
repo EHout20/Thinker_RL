@@ -1,0 +1,3 @@
+# BMP/PNG tiles and level .txt files are runtime data for cSokoban / SokobanEnv.
+recursive-include gym_sokoban/envs/surface *
+recursive-include gym_sokoban/envs/boxoban-levels *
