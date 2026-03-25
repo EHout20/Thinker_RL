@@ -15,10 +15,50 @@ build/
 # --- Jupyter ---
 .ipynb_checkpoints/
 
-# --- Env / secrets ---
+# --- Env / secrets (never commit real values) ---
 .env
 .env.*
 !.env.example
+.envrc
+.direnv/
+
+# API / auth tokens often dropped in repo by mistake
+**/secrets/
+*credentials*.json
+*service-account*.json
+client_secret*.json
+token*.json
+auth.json
+.npmrc
+.yarnrc.yml
+
+# SSH / TLS private material
+id_rsa
+id_ed25519
+id_ecdsa
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.keystore
+
+# Cloud provider CLIs (local creds)
+.aws/
+.azure/
+.gcloud/
+kubeconfig
+*.kubeconfig
+
+# Misc sensitive dumps
+.netrc
+*_history_ssh
+*.local.yaml
+*.local.yml
+config.local.*
+
+# Editor / agent configs that may embed API keys
+.cursor/mcp.json
 
 # --- ML / runs (large) ---
 logs/
